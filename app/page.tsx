@@ -1,3 +1,4 @@
+
 "use client";
 
 import { motion } from "framer-motion";
@@ -10,7 +11,6 @@ import {
   Smartphone,
   Database,
 } from "lucide-react";
-
 const courses = [
   {
     id: 1,
@@ -37,6 +37,7 @@ const courses = [
     icon: <Database size={24} />,
   },
 ];
+
 
 export default function Dashboard() {
   return (
@@ -73,6 +74,8 @@ export default function Dashboard() {
       {/* Main */}
       <main className="flex-1 p-6">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+
+          {/* Welcome Card */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -91,6 +94,7 @@ export default function Dashboard() {
             </div>
           </motion.div>
 
+          {/* Activity Card */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -101,19 +105,21 @@ export default function Dashboard() {
             </h3>
 
             <div className="h-40 bg-zinc-800 rounded-xl p-4">
-  <p className="mb-3">Weekly Progress</p>
+              <p className="mb-3">Weekly Progress</p>
 
-  <div className="flex items-end gap-2 h-24">
-    {[20,40,60,80,30,70,90].map((h,i)=>(
-      <div
-        key={i}
-        className="bg-cyan-400 w-6 rounded"
-        style={{height:`${h}px`}}
-      />
-    ))}
-  </div>
-</div>
+              <div className="flex items-end gap-2 h-24">
+                {[20, 40, 60, 80, 30, 70, 90].map((h, i) => (
+                  <div
+                    key={i}
+                    className="bg-cyan-400 w-6 rounded"
+                    style={{ height: `${h}px` }}
+                  />
+                ))}
+              </div>
+            </div>
+          </motion.div>
 
+          {/* Course Cards */}
           {courses.map((course, index) => (
             <motion.div
               key={course.id}
@@ -123,7 +129,9 @@ export default function Dashboard() {
               whileHover={{ scale: 1.03 }}
               className="bg-zinc-900 rounded-3xl p-6 border border-zinc-800"
             >
-              <div className="mb-4">{course.icon}</div>
+              <div className="mb-4">
+                {course.icon}
+              </div>
 
               <h3 className="text-lg font-semibold">
                 {course.title}
