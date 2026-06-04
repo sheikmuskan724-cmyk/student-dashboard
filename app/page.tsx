@@ -1,48 +1,44 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { supabase } from "../supabase";
 import { motion } from "framer-motion";
 import {
+  Home,
   Book,
-  Database,
-  Code,
-  Smartphone,
-  Home as HomeIcon,
   BarChart3,
   User,
+  Code,
+  Smartphone,
+  Database,
 } from "lucide-react";
 
+const courses = [
+  {
+    id: 1,
+    title: "Advanced React",
+    progress: 75,
+    icon: <Code size={24} />,
+  },
+  {
+    id: 2,
+    title: "Next.js Mastery",
+    progress: 60,
+    icon: <Book size={24} />,
+  },
+  {
+    id: 3,
+    title: "Flutter App",
+    progress: 80,
+    icon: <Smartphone size={24} />,
+  },
+  {
+    id: 4,
+    title: "Database Design",
+    progress: 90,
+    icon: <Database size={24} />,
+  },
+];
+
 export default function Dashboard() {
-  const [courses, setCourses] = useState<any[]>([]);
-
-  useEffect(() => {
-    fetchCourses();
-  }, []);
-
-  async function fetchCourses() {
-    const { data, error } = await supabase
-      .from("courses")
-      .select("*");
-
-    if (!error) {
-      setCourses(data || []);
-    }
-  }
-
-  const getIcon = (name: string) => {
-    switch (name) {
-      case "Book":
-        return <Book size={24} />;
-      case "Database":
-        return <Database size={24} />;
-      case "Smartphone":
-        return <Smartphone size={24} />;
-      default:
-        return <Code size={24} />;
-    }
-  };
-
   return (
     <div className="min-h-screen bg-black text-white flex">
       {/* Sidebar */}
@@ -52,33 +48,31 @@ export default function Dashboard() {
         </h1>
 
         <nav className="space-y-6">
-          <div className="flex items-center gap-3 hover:text-cyan-400 cursor-pointer">
-            <HomeIcon size={20} />
+          <div className="flex items-center gap-3">
+            <Home size={20} />
             Dashboard
           </div>
 
-          <div className="flex items-center gap-3 hover:text-cyan-400 cursor-pointer">
+          <div className="flex items-center gap-3">
             <Book size={20} />
             Courses
           </div>
 
-          <div className="flex items-center gap-3 hover:text-cyan-400 cursor-pointer">
+          <div className="flex items-center gap-3">
             <BarChart3 size={20} />
             Analytics
           </div>
 
-          <div className="flex items-center gap-3 hover:text-cyan-400 cursor-pointer">
+          <div className="flex items-center gap-3">
             <User size={20} />
             Profile
           </div>
         </nav>
       </aside>
 
-      {/* Main Content */}
+      {/* Main */}
       <main className="flex-1 p-6">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
-
-          {/* Hero Card */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -97,7 +91,6 @@ export default function Dashboard() {
             </div>
           </motion.div>
 
-          {/* Activity Card */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
@@ -107,24 +100,30 @@ export default function Dashboard() {
               Activity
             </h3>
 
-            <div className="h-40 bg-zinc-800 rounded-xl flex items-center justify-center">
-              📈 Weekly Progress
-            </div>
-          </motion.div>
+            <div className="h-40 bg-zinc-800 rounded-xl p-4">
+  <p className="mb-3">Weekly Progress</p>
 
-          {/* Course Cards */}
+  <div className="flex items-end gap-2 h-24">
+    {[20,40,60,80,30,70,90].map((h,i)=>(
+      <div
+        key={i}
+        className="bg-cyan-400 w-6 rounded"
+        style={{height:`${h}px`}}
+      />
+    ))}
+  </div>
+</div>
+
           {courses.map((course, index) => (
             <motion.div
               key={course.id}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.2 }}
+              transition={{ delay: index * 0.15 }}
               whileHover={{ scale: 1.03 }}
               className="bg-zinc-900 rounded-3xl p-6 border border-zinc-800"
             >
-              <div className="mb-4">
-                {getIcon(course.icon_name)}
-              </div>
+              <div className="mb-4">{course.icon}</div>
 
               <h3 className="text-lg font-semibold">
                 {course.title}

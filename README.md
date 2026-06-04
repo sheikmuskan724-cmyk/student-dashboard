@@ -2,20 +2,15 @@
 
 ## Tech Stack
 - Next.js
-- TypeScript
-- Tailwind CSS
 - Supabase
+- Tailwind CSS
 - Framer Motion
+- Lucide React
 
 ## Features
-- Student Dashboard
-- Dynamic Course Cards
-- Progress Tracking
-- Responsive Design
+- Dynamic Courses
+- Animated Progress Bars
+- Activity Tracking
+- Responsive Dashboard
+- Dark Theme
 - Supabase Integration
-
-## Setup
-
-npm install
-
-npm run dev
